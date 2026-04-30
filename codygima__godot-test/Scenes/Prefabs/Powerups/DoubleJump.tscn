@@ -1,0 +1,39 @@
+[gd_scene load_steps=6 format=3 uid="uid://cbnq4kaiumfp0"]
+
+[ext_resource type="Script" path="res://Scripts/Powerups/DoubleJump.gd" id="1_vpwse"]
+[ext_resource type="Texture2D" uid="uid://jaegp53ccc7w" path="res://Assets/Spritesheet/platformPack_tilesheet.png" id="2_mjpv3"]
+[ext_resource type="Texture2D" uid="uid://621as0fwjhum" path="res://Assets/Textures/star_07.png" id="3_g8p8i"]
+
+[sub_resource type="Curve" id="Curve_yh7uo"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.494709, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_v5m12"]
+radius = 34.0147
+
+[node name="Jump" type="Area2D" groups=["JumpPower"]]
+script = ExtResource("1_vpwse")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_mjpv3")
+region_enabled = true
+region_rect = Rect2(640, 0, 64, 64)
+
+[node name="CoinSparkles" type="CPUParticles2D" parent="."]
+amount = 4
+texture = ExtResource("3_g8p8i")
+direction = Vector2(0, 0)
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_max = 40.0
+damping_min = 0.5
+damping_max = 0.5
+scale_amount_min = 0.04
+scale_amount_max = 0.1
+scale_amount_curve = SubResource("Curve_yh7uo")
+color = Color(0, 0.882353, 1, 1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_v5m12")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

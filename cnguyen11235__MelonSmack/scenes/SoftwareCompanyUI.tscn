@@ -1,0 +1,443 @@
+[gd_scene load_steps=4 format=3 uid="uid://bkj8nan4o2p5q"]
+
+[ext_resource type="Script" uid="uid://c2ob162ujl7pv" path="res://scripts/ui/SoftwareCompanyUI.gd" id="1_abc123"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1"]
+bg_color = Color(0.15, 0.2, 0.3, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.5, 0.7, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2"]
+bg_color = Color(0.2, 0.6, 0.2, 0.8)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="SoftwareCompanyUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_abc123")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.12, 0.18, 1)
+
+[node name="MainContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.35
+theme_override_constants/separation = 15
+
+[node name="HeaderPanel" type="Panel" parent="MainContainer/LeftPanel"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MainContainer/LeftPanel/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+grow_vertical = 2
+text = "Back"
+
+[node name="TitleLabel" type="Label" parent="MainContainer/LeftPanel/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -15.0
+offset_right = 75.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Software Company"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CompanyOverview" type="Panel" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/CompanyOverview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/LeftPanel/CompanyOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "🏢 Company Overview"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MainContainer/LeftPanel/CompanyOverview/VBoxContainer"]
+layout_mode = 2
+
+[node name="CompanyName" type="LineEdit" parent="MainContainer/LeftPanel/CompanyOverview/VBoxContainer"]
+layout_mode = 2
+text = "MegaSoft Inc."
+placeholder_text = "Enter Company Name"
+
+[node name="EmployeeCount" type="Label" parent="MainContainer/LeftPanel/CompanyOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 16
+text = "👥 Employees: 0"
+
+[node name="CompanyValue" type="Label" parent="MainContainer/LeftPanel/CompanyOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+text = "💰 Company Value: $0"
+
+[node name="MonthlyExpenses" type="Label" parent="MainContainer/LeftPanel/CompanyOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.5, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "📊 Monthly Expenses: $0"
+
+[node name="TotalRevenue" type="Label" parent="MainContainer/LeftPanel/CompanyOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "📈 Total Revenue: $0"
+
+[node name="EmployeeManagement" type="Panel" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/EmployeeManagement"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "👥 Employee Management"
+
+[node name="HireSection" type="VBoxContainer" parent="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer"]
+layout_mode = 2
+
+[node name="HireButton" type="Button" parent="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer/HireSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🎯 Hire Developer ($200)"
+
+[node name="HireSpecialistButton" type="Button" parent="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer/HireSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "⭐ Hire Specialist ($500)"
+
+[node name="HireManagerButton" type="Button" parent="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer/HireSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "👔 Hire Manager ($1000)"
+
+[node name="EmployeeList" type="ScrollContainer" parent="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EmployeeContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer/EmployeeList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.4
+theme_override_constants/separation = 15
+
+[node name="ActiveProject" type="Panel" parent="MainContainer/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/ActiveProject"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "🚀 Active Development"
+horizontal_alignment = 1
+
+[node name="ProjectSetup" type="VBoxContainer" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer"]
+layout_mode = 2
+
+[node name="ProjectNameContainer" type="HBoxContainer" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup/ProjectNameContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "📝 Project Name:"
+
+[node name="ProjectNameInput" type="LineEdit" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup/ProjectNameContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Enter project name"
+
+[node name="TypeContainer" type="HBoxContainer" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup"]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup/TypeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "🎮 Software Type:"
+
+[node name="SoftwareTypeOption" type="OptionButton" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup/TypeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="StartButton" type="Button" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_2")
+text = "🚀 Start Development"
+
+[node name="ActiveProjectInfo" type="VBoxContainer" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="CurrentProjectLabel" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "📱 Project: App Name"
+
+[node name="ProgressLabel" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo"]
+layout_mode = 2
+text = "⏱️ Progress:"
+
+[node name="ProgressBar" type="ProgressBar" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo"]
+layout_mode = 2
+show_percentage = false
+
+[node name="QualityLabel" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo"]
+layout_mode = 2
+text = "⭐ Quality: 7/10"
+
+[node name="EstimatedPriceLabel" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo"]
+layout_mode = 2
+text = "💰 Estimated Price: $350"
+
+[node name="MarketingSection" type="VBoxContainer" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo"]
+layout_mode = 2
+
+[node name="MarketingLabel" type="Label" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo/MarketingSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "📢 Marketing Campaigns"
+
+[node name="MarketingButtons" type="HBoxContainer" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo/MarketingSection"]
+layout_mode = 2
+
+[node name="BasicMarketingButton" type="Button" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo/MarketingSection/MarketingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Basic ($50)"
+
+[node name="PremiumMarketingButton" type="Button" parent="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo/MarketingSection/MarketingButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Premium ($150)"
+
+[node name="CompanyStats" type="Panel" parent="MainContainer/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/CompanyStats"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "📊 Company Statistics"
+
+[node name="StatsGrid" type="GridContainer" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer"]
+layout_mode = 2
+columns = 2
+
+[node name="Label1" type="Label" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer/StatsGrid"]
+layout_mode = 2
+text = "🏆 Success Rate:"
+
+[node name="SuccessRateValue" type="Label" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+text = "85%"
+
+[node name="Label2" type="Label" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer/StatsGrid"]
+layout_mode = 2
+text = "🐛 Bug Rate:"
+
+[node name="BugRateValue" type="Label" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.7, 0.3, 1)
+text = "15%"
+
+[node name="Label3" type="Label" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer/StatsGrid"]
+layout_mode = 2
+text = "⚡ Productivity:"
+
+[node name="ProductivityValue" type="Label" parent="MainContainer/CenterPanel/CompanyStats/VBoxContainer/StatsGrid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.3, 0.7, 0.9, 1)
+text = "120%"
+
+[node name="RightPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.25
+theme_override_constants/separation = 15
+
+[node name="ProductHistory" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/RightPanel/ProductHistory"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/RightPanel/ProductHistory/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "📚 Product Portfolio"
+
+[node name="ProductList" type="ScrollContainer" parent="MainContainer/RightPanel/ProductHistory/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ProductContainer" type="VBoxContainer" parent="MainContainer/RightPanel/ProductHistory/VBoxContainer/ProductList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarketEvents" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/panel = SubResource("StyleBoxFlat_1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/RightPanel/MarketEvents"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/RightPanel/MarketEvents/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "📰 Market News"
+
+[node name="EventsList" type="ScrollContainer" parent="MainContainer/RightPanel/MarketEvents/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EventsContainer" type="VBoxContainer" parent="MainContainer/RightPanel/MarketEvents/VBoxContainer/EventsList"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer/HireSection/HireButton" to="." method="_on_hire_button_pressed"]
+[connection signal="pressed" from="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer/HireSection/HireSpecialistButton" to="." method="_on_hire_specialist_button_pressed"]
+[connection signal="pressed" from="MainContainer/LeftPanel/EmployeeManagement/VBoxContainer/HireSection/HireManagerButton" to="." method="_on_hire_manager_button_pressed"]
+[connection signal="pressed" from="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ProjectSetup/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo/MarketingSection/MarketingButtons/BasicMarketingButton" to="." method="_on_basic_marketing_button_pressed"]
+[connection signal="pressed" from="MainContainer/CenterPanel/ActiveProject/VBoxContainer/ActiveProjectInfo/MarketingSection/MarketingButtons/PremiumMarketingButton" to="." method="_on_premium_marketing_button_pressed"]

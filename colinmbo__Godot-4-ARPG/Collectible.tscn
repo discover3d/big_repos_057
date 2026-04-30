@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3 uid="uid://dtnrui7fhj0x7"]
+
+[ext_resource type="Script" path="res://Collectible.gd" id="1_btxfn"]
+[ext_resource type="PackedScene" uid="uid://c7743ip48fu4v" path="res://Shadow.tscn" id="1_wramd"]
+[ext_resource type="Shader" path="res://CommonSprite.gdshader" id="2_1sgtp"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_3cljp"]
+radius = 0.1
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_vjilr"]
+render_priority = 0
+shader = ExtResource( "2_1sgtp" )
+shader_param/albedo = Color(0.454902, 0.933333, 0.666667, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_84bvd"]
+material = SubResource( "ShaderMaterial_vjilr" )
+radius = 0.3
+height = 0.6
+
+[node name="Collectible" type="Node3D"]
+script = ExtResource( "1_btxfn" )
+
+[node name="Area3D" type="Area3D" parent="."]
+collision_layer = 32
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource( "SphereShape3D_3cljp" )
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+shader_params/albedo_override = Color(1, 1, 1, 1)
+shader_params/override_albedo = false
+mesh = SubResource( "SphereMesh_84bvd" )
+skeleton = NodePath("")
+
+[node name="Shadow" parent="." instance=ExtResource( "1_wramd" )]
+extents = Vector3(0.3, 1, 0.3)
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

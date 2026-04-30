@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7743ip48fu4v"]
+
+[ext_resource type="Texture2D" uid="uid://dxgr68s56t26j" path="res://Shadow3.png" id="1_dmhnj"]
+[ext_resource type="Script" path="res://Shadow.gd" id="2_3v6tv"]
+
+[node name="Shadow" type="Decal"]
+extents = Vector3(0.5, 2, 0.5)
+texture_albedo = ExtResource( "1_dmhnj" )
+normal_fade = 0.5
+upper_fade = 1e+06
+lower_fade = 0.15
+cull_mask = 1048573
+script = ExtResource( "2_3v6tv" )
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+target_position = Vector3(0, -15, 0)

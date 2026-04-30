@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://ba64av466oppt"]
+
+[ext_resource type="Script" path="res://Fireball.gd" id="1_lnmat"]
+[ext_resource type="PackedScene" uid="uid://cdlqtg6eeumwu" path="res://Hitbox.tscn" id="1_r2xit"]
+[ext_resource type="PackedScene" uid="uid://c7743ip48fu4v" path="res://Shadow.tscn" id="3_q7hol"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lug3v"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_trc87"]
+shading_mode = 0
+albedo_color = Color(1, 0.494118, 0, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_2klsn"]
+material = SubResource( "StandardMaterial3D_trc87" )
+radius = 0.25
+height = 0.5
+radial_segments = 13
+rings = 7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_2dcmu"]
+radius = 0.4
+
+[node name="Fireball" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource( "1_lnmat" )
+speed = 0.25
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource( "SphereShape3D_lug3v" )
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource( "SphereMesh_2klsn" )
+
+[node name="Hitbox" parent="." instance=ExtResource( "1_r2xit" )]
+damage = 25
+knockback = Vector2(10, 10)
+can_burn = true
+
+[node name="CollisionShape3D" parent="Hitbox" index="0"]
+shape = SubResource( "SphereShape3D_2dcmu" )
+
+[node name="Shadow" parent="." instance=ExtResource( "3_q7hol" )]
+extents = Vector3(0.25, 1, 0.25)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 8.0
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="Hitbox"]

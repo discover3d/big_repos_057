@@ -1,0 +1,76 @@
+[gd_scene load_steps=7 format=3 uid="uid://du176ctp52568"]
+
+[ext_resource type="Script" path="res://scripts/zoom_level_tile_grid.gd" id="1_uwjte"]
+[ext_resource type="Texture2D" uid="uid://ea2ta55evayy" path="res://assets/textures/BlackSquare_512.png" id="2_0lte5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ence5"]
+size = Vector2(1536, 1024)
+
+[sub_resource type="Animation" id="Animation_ba6bt"]
+resource_name = "simple_wobble"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tiles:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(300, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_2734r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Tiles:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tvdci"]
+_data = {
+"RESET": SubResource("Animation_2734r"),
+"simple_wobble": SubResource("Animation_ba6bt")
+}
+
+[node name="ZoomLevelTileGrid" type="Node2D"]
+script = ExtResource("1_uwjte")
+
+[node name="Tiles" type="Node2D" parent="."]
+
+[node name="TileArea" type="Area2D" parent="Tiles"]
+position = Vector2(960, 540)
+
+[node name="TileAreaShape" type="CollisionShape2D" parent="Tiles/TileArea"]
+shape = SubResource("RectangleShape2D_ence5")
+
+[node name="Sprite2D" type="Sprite2D" parent="Tiles/TileArea/TileAreaShape"]
+scale = Vector2(3, 2)
+texture = ExtResource("2_0lte5")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+"": SubResource("AnimationLibrary_tvdci")
+}
+
+[node name="Node2D" type="Node2D" parent="."]
+visible = false
+position = Vector2(960, 540)
+scale = Vector2(1.2, 1.2)
+
+[node name="BlackSquare512" type="Sprite2D" parent="Node2D"]
+scale = Vector2(1.2, 1.2)
+texture = ExtResource("2_0lte5")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(960, 540)

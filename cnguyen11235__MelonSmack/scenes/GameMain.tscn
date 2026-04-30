@@ -1,0 +1,75 @@
+[gd_scene load_steps=7 format=3 uid="uid://bqwxxx7yxqkpj"]
+
+[ext_resource type="Script" uid="uid://ba1l6ok2vj2r0" path="res://scripts/ui/GameMain.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bkj8nan4o2p5q" path="res://scenes/SoftwareCompanyUI.tscn" id="2_software_company"]
+[ext_resource type="PackedScene" uid="uid://c7iaj2k4l5m6n" path="res://scenes/StockMarketUI.tscn" id="4_stock"]
+[ext_resource type="PackedScene" uid="uid://be45y2ox21r8w" path="res://scenes/SpaceEmpireUI.tscn" id="5_space"]
+[ext_resource type="PackedScene" uid="uid://dw2vfejw422h4" path="res://scenes/RobotUI.tscn" id="6_robot"]
+[ext_resource type="PackedScene" uid="uid://bqj8wx7yxqkpj" path="res://scenes/TechnologyUI.tscn" id="7_tech"]
+
+[node name="GameMain" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="MainMenuContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -150.0
+offset_right = 200.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TitleLabel" type="Label" parent="MainMenuContainer"]
+layout_mode = 2
+text = "MegaTycoon"
+horizontal_alignment = 1
+
+[node name="PhaseLabel" type="Label" parent="MainMenuContainer"]
+layout_mode = 2
+text = "Phase 1: Software Empire"
+horizontal_alignment = 1
+
+[node name="MoneyLabel" type="Label" parent="MainMenuContainer"]
+layout_mode = 2
+text = "Money: $1,000"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MainMenuContainer"]
+layout_mode = 2
+
+[node name="NavigationButtons" type="VBoxContainer" parent="MainMenuContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SoftwareCompanyUI" parent="." instance=ExtResource("2_software_company")]
+visible = false
+layout_mode = 1
+
+[node name="StockMarketUI" parent="." instance=ExtResource("4_stock")]
+visible = false
+layout_mode = 1
+
+[node name="SpaceEmpireUI" parent="." instance=ExtResource("5_space")]
+visible = false
+layout_mode = 1
+
+[node name="RobotUI" parent="." instance=ExtResource("6_robot")]
+visible = false
+layout_mode = 1
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TechnologyUI" parent="." instance=ExtResource("7_tech")]
+visible = false
+layout_mode = 1

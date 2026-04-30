@@ -1,0 +1,70 @@
+[gd_scene load_steps=4 format=2]
+
+[ext_resource path="res://assets/main_theme.tres" type="Theme" id=1]
+[ext_resource path="res://src/Ui/PlayerList.gd" type="Script" id=2]
+[ext_resource path="res://src/Main/World.gd" type="Script" id=3]
+
+[node name="World" type="Node2D"]
+script = ExtResource( 3 )
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="PlayerList" type="Panel" parent="HUD"]
+margin_right = 212.0
+margin_bottom = 370.0
+theme = ExtResource( 1 )
+script = ExtResource( 2 )
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="LocalPlayer" type="Label" parent="HUD/PlayerList"]
+anchor_right = 1.0
+margin_top = 5.06371
+margin_bottom = 27.0637
+text = "Local Player Name"
+align = 1
+uppercase = true
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="RemotePlayerList" type="VBoxContainer" parent="HUD/PlayerList"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+margin_left = 13.0
+margin_top = 49.0
+margin_right = -12.0
+margin_bottom = -11.0
+__meta__ = {
+"_edit_use_anchors_": false
+}
+
+[node name="SpawnPoints" type="Node2D" parent="."]
+__meta__ = {
+"_edit_group_": true
+}
+
+[node name="0" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 360.33, 146.272 )
+
+[node name="1" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 481.629, 146.272 )
+
+[node name="2" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 600.549, 146.272 )
+
+[node name="3" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 728.984, 146.272 )
+
+[node name="4" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 360.33, 244.977 )
+
+[node name="5" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 481.629, 244.977 )
+
+[node name="6" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 600.549, 244.977 )
+
+[node name="7" type="Position2D" parent="SpawnPoints"]
+position = Vector2( 728.984, 244.977 )

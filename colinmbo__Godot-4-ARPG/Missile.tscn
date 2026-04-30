@@ -1,0 +1,55 @@
+[gd_scene load_steps=8 format=3 uid="uid://duc0runqpb36r"]
+
+[ext_resource type="Script" path="res://Missile.gd" id="1_gseha"]
+[ext_resource type="PackedScene" uid="uid://cdlqtg6eeumwu" path="res://Hitbox.tscn" id="1_hbima"]
+[ext_resource type="PackedScene" uid="uid://c7743ip48fu4v" path="res://Shadow.tscn" id="3_sodpt"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_yxw35"]
+radius = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yq6k4"]
+shading_mode = 0
+albedo_color = Color(1, 0.47451, 1, 1)
+
+[sub_resource type="SphereMesh" id="SphereMesh_j7jg0"]
+material = SubResource( "StandardMaterial3D_yq6k4" )
+radius = 0.25
+height = 0.5
+radial_segments = 13
+rings = 7
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_pa52g"]
+radius = 0.4
+
+[node name="Missile" type="StaticBody3D"]
+collision_layer = 2
+script = ExtResource( "1_gseha" )
+speed = 0.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource( "SphereShape3D_yxw35" )
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+mesh = SubResource( "SphereMesh_j7jg0" )
+
+[node name="Hitbox" parent="." instance=ExtResource( "1_hbima" )]
+damage = 20
+knockback = Vector2(15, 6)
+can_shock = true
+
+[node name="CollisionShape3D" parent="Hitbox" index="0"]
+shape = SubResource( "SphereShape3D_pa52g" )
+
+[node name="Shadow" parent="." instance=ExtResource( "3_sodpt" )]
+extents = Vector3(0.25, 1, 0.25)
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 6.0
+one_shot = true
+autostart = true
+
+[connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+
+[editable path="Hitbox"]

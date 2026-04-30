@@ -1,0 +1,253 @@
+[gd_scene load_steps=2 format=3 uid="uid://dj5h8wx9yxqkpj"]
+
+[ext_resource type="Script" path="res://scripts/ui/RobotUI.gd" id="1_8k0x1"]
+
+[node name="RobotUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_8k0x1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="HeaderPanel" type="Panel" parent="VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 60)
+
+[node name="BackButton" type="Button" parent="VBoxContainer/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+text = "Back"
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -12.0
+offset_right = 75.0
+offset_bottom = 12.0
+text = "Robot Management"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ResourcesContainer" type="HBoxContainer" parent="VBoxContainer/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -15.0
+offset_right = -10.0
+offset_bottom = 15.0
+
+[node name="MoneyLabel" type="Label" parent="VBoxContainer/HeaderPanel/ResourcesContainer"]
+layout_mode = 2
+text = "$0"
+vertical_alignment = 1
+
+[node name="VSeparator" type="VSeparator" parent="VBoxContainer/HeaderPanel/ResourcesContainer"]
+layout_mode = 2
+
+[node name="MaterialsLabel" type="Label" parent="VBoxContainer/HeaderPanel/ResourcesContainer"]
+layout_mode = 2
+text = "0 Materials"
+vertical_alignment = 1
+
+[node name="VSeparator2" type="VSeparator" parent="VBoxContainer/HeaderPanel/ResourcesContainer"]
+layout_mode = 2
+
+[node name="EnergyLabel" type="Label" parent="VBoxContainer/HeaderPanel/ResourcesContainer"]
+layout_mode = 2
+text = "0 Energy"
+vertical_alignment = 1
+
+[node name="VSeparator3" type="VSeparator" parent="VBoxContainer/HeaderPanel/ResourcesContainer"]
+layout_mode = 2
+
+[node name="RDPointsLabel" type="Label" parent="VBoxContainer/HeaderPanel/ResourcesContainer"]
+layout_mode = 2
+text = "0 R&D"
+vertical_alignment = 1
+
+[node name="MainContainer" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftPanel" type="VBoxContainer" parent="VBoxContainer/MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RobotsPanel" type="Panel" parent="VBoxContainer/MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainContainer/LeftPanel/RobotsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/MainContainer/LeftPanel/RobotsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Robot Fleet"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/MainContainer/LeftPanel/RobotsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="RobotCountLabel" type="Label" parent="VBoxContainer/MainContainer/LeftPanel/RobotsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Robots: 0"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/MainContainer/LeftPanel/RobotsPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RobotList" type="VBoxContainer" parent="VBoxContainer/MainContainer/LeftPanel/RobotsPanel/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterPanel" type="VBoxContainer" parent="VBoxContainer/MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ProductionPanel" type="Panel" parent="VBoxContainer/MainContainer/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+layout_mode = 2
+text = "Robot Production"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="TypeLabel" type="Label" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+layout_mode = 2
+text = "Robot Type:"
+
+[node name="RobotTypeOption" type="OptionButton" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="RobotCostLabel" type="Label" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+layout_mode = 2
+text = "Cost: $5000, 50 Materials, 25 Energy"
+autowrap_mode = 3
+
+[node name="BuildRobotButton" type="Button" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+layout_mode = 2
+text = "Build Robot"
+
+[node name="ProductionProgress" type="ProgressBar" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+visible = false
+layout_mode = 2
+
+[node name="ProductionLabel" type="Label" parent="VBoxContainer/MainContainer/CenterPanel/ProductionPanel/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "Building... 0%"
+horizontal_alignment = 1
+
+[node name="RightPanel" type="VBoxContainer" parent="VBoxContainer/MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TasksPanel" type="Panel" parent="VBoxContainer/MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainContainer/RightPanel/TasksPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/MainContainer/RightPanel/TasksPanel/VBoxContainer"]
+layout_mode = 2
+text = "Task Assignment"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/MainContainer/RightPanel/TasksPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="SelectedRobotLabel" type="Label" parent="VBoxContainer/MainContainer/RightPanel/TasksPanel/VBoxContainer"]
+layout_mode = 2
+text = "No robot selected"
+
+[node name="TaskButtonsContainer" type="VBoxContainer" parent="VBoxContainer/MainContainer/RightPanel/TasksPanel/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ProductionStatsPanel" type="Panel" parent="VBoxContainer/MainContainer/RightPanel"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 150)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MainContainer/RightPanel/ProductionStatsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = -10.0
+
+[node name="TitleLabel" type="Label" parent="VBoxContainer/MainContainer/RightPanel/ProductionStatsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Production Rates"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/MainContainer/RightPanel/ProductionStatsPanel/VBoxContainer"]
+layout_mode = 2
+
+[node name="MaterialsProductionLabel" type="Label" parent="VBoxContainer/MainContainer/RightPanel/ProductionStatsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Materials: +0/min"
+
+[node name="EnergyProductionLabel" type="Label" parent="VBoxContainer/MainContainer/RightPanel/ProductionStatsPanel/VBoxContainer"]
+layout_mode = 2
+text = "Energy: +0/min"
+
+[node name="RDProductionLabel" type="Label" parent="VBoxContainer/MainContainer/RightPanel/ProductionStatsPanel/VBoxContainer"]
+layout_mode = 2
+text = "R&D: +0/min"

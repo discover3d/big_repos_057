@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://dq78m78su66rv"]
+
+[ext_resource type="Script" path="res://scripts/map_zoom_tile_grid.gd" id="1_nff4i"]
+[ext_resource type="Texture2D" uid="uid://c01240lcl7d5j" path="res://icon.svg" id="2_pisfx"]
+
+[node name="MapZoomTileGrid" type="Node2D"]
+script = ExtResource("1_nff4i")
+
+[node name="Tiles" type="Node2D" parent="."]
+
+[node name="RefImage" type="Sprite2D" parent="Tiles"]
+visible = false
+scale = Vector2(4, 4)
+texture = ExtResource("2_pisfx")

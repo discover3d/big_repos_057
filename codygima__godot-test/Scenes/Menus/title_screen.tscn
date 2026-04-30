@@ -1,0 +1,75 @@
+[gd_scene load_steps=2 format=3 uid="uid://br4apyncd2yxm"]
+
+[ext_resource type="Script" path="res://Scripts/MenuScripts/TitleScreen.gd" id="1_bv7ko"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+script = ExtResource("1_bv7ko")
+
+[node name="MainMenu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -574.5
+offset_top = -306.0
+offset_right = 574.5
+offset_bottom = 306.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="MainMenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "Run With Wally"
+horizontal_alignment = 1
+
+[node name="MenuOptions" type="VBoxContainer" parent="MainMenu"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+
+[node name="StartButton" type="Button" parent="MainMenu/MenuOptions"]
+layout_mode = 2
+focus_neighbor_top = NodePath("../ExitButton")
+text = "Start"
+
+[node name="HighScores" type="Button" parent="MainMenu/MenuOptions"]
+layout_mode = 2
+text = "High Scores
+"
+
+[node name="OptionsButton" type="Button" parent="MainMenu/MenuOptions"]
+layout_mode = 2
+text = "Options"
+
+[node name="ExitButton" type="Button" parent="MainMenu/MenuOptions"]
+layout_mode = 2
+focus_neighbor_bottom = NodePath("../StartButton")
+text = "Exit"
+
+[node name="LogoutButton" type="Button" parent="MainMenu/MenuOptions"]
+layout_mode = 2
+text = "Log Out"
+
+[connection signal="pressed" from="MainMenu/MenuOptions/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="MainMenu/MenuOptions/StartButton" to="MainMenu/MenuOptions/StartButton" method="_on_pressed"]
+[connection signal="pressed" from="MainMenu/MenuOptions/HighScores" to="." method="_on_high_scores_pressed"]
+[connection signal="pressed" from="MainMenu/MenuOptions/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="MainMenu/MenuOptions/OptionsButton" to="MainMenu/MenuOptions/OptionsButton" method="_on_pressed"]
+[connection signal="pressed" from="MainMenu/MenuOptions/ExitButton" to="." method="_on_exit_button_pressed"]
+[connection signal="pressed" from="MainMenu/MenuOptions/ExitButton" to="MainMenu/MenuOptions/ExitButton" method="_on_pressed"]
+[connection signal="pressed" from="MainMenu/MenuOptions/LogoutButton" to="." method="_on_logout_button_pressed"]

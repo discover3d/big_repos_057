@@ -1,0 +1,421 @@
+[gd_scene load_steps=3 format=3 uid="uid://c7iaj2k4l5m6n"]
+
+[ext_resource type="Script" uid="uid://cv5x1q5j5i20r" path="res://scripts/ui/StockMarketUI.gd" id="1_stock"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_stock1"]
+bg_color = Color(0.1, 0.15, 0.25, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.3, 0.6, 0.8, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[node name="StockMarketUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_stock")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.08, 0.12, 1)
+
+[node name="MainContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme_override_constants/separation = 15
+
+[node name="HeaderPanel" type="Panel" parent="MainContainer/LeftPanel"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MainContainer/LeftPanel/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+grow_vertical = 2
+text = "Back"
+
+[node name="TitleLabel" type="Label" parent="MainContainer/LeftPanel/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -15.0
+offset_right = 75.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Stock Market"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PortfolioOverview" type="Panel" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/panel = SubResource("StyleBoxFlat_stock1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/PortfolioOverview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/LeftPanel/PortfolioOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "💼 Portfolio Overview"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MainContainer/LeftPanel/PortfolioOverview/VBoxContainer"]
+layout_mode = 2
+
+[node name="CashLabel" type="Label" parent="MainContainer/LeftPanel/PortfolioOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 18
+text = "💰 Cash: $0"
+
+[node name="PortfolioValueLabel" type="Label" parent="MainContainer/LeftPanel/PortfolioOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+text = "📊 Portfolio: $0"
+
+[node name="TotalNetWorthLabel" type="Label" parent="MainContainer/LeftPanel/PortfolioOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+text = "🏆 Net Worth: $0"
+
+[node name="DailyChangeLabel" type="Label" parent="MainContainer/LeftPanel/PortfolioOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "📈 Daily Change: +$0 (0%)"
+
+[node name="TradingActions" type="Panel" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+theme_override_styles/panel = SubResource("StyleBoxFlat_stock1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/TradingActions"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "⚡ Quick Trading"
+
+[node name="SelectedStockLabel" type="Label" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.8, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "📈 Selected: None"
+
+[node name="QuickBuySection" type="VBoxContainer" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer"]
+layout_mode = 2
+
+[node name="QuickBuyLabel" type="Label" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection"]
+layout_mode = 2
+text = "💵 Quick Buy:"
+
+[node name="QuickBuyButtons" type="HBoxContainer" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection"]
+layout_mode = 2
+
+[node name="Buy1Button" type="Button" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection/QuickBuyButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "1 Share"
+
+[node name="Buy5Button" type="Button" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection/QuickBuyButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "5 Shares"
+
+[node name="Buy10Button" type="Button" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection/QuickBuyButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "10 Shares"
+
+[node name="QuickSellSection" type="VBoxContainer" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer"]
+layout_mode = 2
+
+[node name="QuickSellLabel" type="Label" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection"]
+layout_mode = 2
+text = "💸 Quick Sell:"
+
+[node name="QuickSellButtons" type="HBoxContainer" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection"]
+layout_mode = 2
+
+[node name="Sell1Button" type="Button" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection/QuickSellButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "1 Share"
+
+[node name="Sell5Button" type="Button" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection/QuickSellButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "5 Shares"
+
+[node name="SellAllButton" type="Button" parent="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection/QuickSellButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 14
+text = "Sell All"
+
+[node name="CenterPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_constants/separation = 15
+
+[node name="MarketOverview" type="Panel" parent="MainContainer/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.2
+theme_override_styles/panel = SubResource("StyleBoxFlat_stock1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/MarketOverview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/CenterPanel/MarketOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "📊 Market Overview"
+horizontal_alignment = 1
+
+[node name="MarketStatusContainer" type="HBoxContainer" parent="MainContainer/CenterPanel/MarketOverview/VBoxContainer"]
+layout_mode = 2
+
+[node name="MarketStatusLabel" type="Label" parent="MainContainer/CenterPanel/MarketOverview/VBoxContainer/MarketStatusContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+text = "🌐 Market Status:"
+
+[node name="MarketStatusValue" type="Label" parent="MainContainer/CenterPanel/MarketOverview/VBoxContainer/MarketStatusContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+text = "📈 BULLISH"
+horizontal_alignment = 2
+
+[node name="StocksList" type="Panel" parent="MainContainer/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.8
+theme_override_styles/panel = SubResource("StyleBoxFlat_stock1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/StocksList"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/CenterPanel/StocksList/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "📈 Stock Market"
+
+[node name="HeaderContainer" type="HBoxContainer" parent="MainContainer/CenterPanel/StocksList/VBoxContainer"]
+layout_mode = 2
+
+[node name="SymbolHeader" type="Label" parent="MainContainer/CenterPanel/StocksList/VBoxContainer/HeaderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Symbol"
+
+[node name="PriceHeader" type="Label" parent="MainContainer/CenterPanel/StocksList/VBoxContainer/HeaderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Price"
+horizontal_alignment = 1
+
+[node name="ChangeHeader" type="Label" parent="MainContainer/CenterPanel/StocksList/VBoxContainer/HeaderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Change"
+horizontal_alignment = 1
+
+[node name="HoldingsHeader" type="Label" parent="MainContainer/CenterPanel/StocksList/VBoxContainer/HeaderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Holdings"
+horizontal_alignment = 1
+
+[node name="ActionsHeader" type="Label" parent="MainContainer/CenterPanel/StocksList/VBoxContainer/HeaderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.8, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "Actions"
+horizontal_alignment = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainContainer/CenterPanel/StocksList/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="StocksContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/StocksList/VBoxContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme_override_constants/separation = 15
+
+[node name="MarketNews" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/panel = SubResource("StyleBoxFlat_stock1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/RightPanel/MarketNews"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/RightPanel/MarketNews/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "📰 Market News"
+
+[node name="NewsScrollContainer" type="ScrollContainer" parent="MainContainer/RightPanel/MarketNews/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="NewsContainer" type="VBoxContainer" parent="MainContainer/RightPanel/MarketNews/VBoxContainer/NewsScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TradingHistory" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+theme_override_styles/panel = SubResource("StyleBoxFlat_stock1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/RightPanel/TradingHistory"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/RightPanel/TradingHistory/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "📋 Trading History"
+
+[node name="HistoryScrollContainer" type="ScrollContainer" parent="MainContainer/RightPanel/TradingHistory/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HistoryContainer" type="VBoxContainer" parent="MainContainer/RightPanel/TradingHistory/VBoxContainer/HistoryScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="pressed" from="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection/QuickBuyButtons/Buy1Button" to="." method="_on_quick_buy_pressed" binds= [1]]
+[connection signal="pressed" from="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection/QuickBuyButtons/Buy5Button" to="." method="_on_quick_buy_pressed" binds= [5]]
+[connection signal="pressed" from="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickBuySection/QuickBuyButtons/Buy10Button" to="." method="_on_quick_buy_pressed" binds= [10]]
+[connection signal="pressed" from="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection/QuickSellButtons/Sell1Button" to="." method="_on_quick_sell_pressed" binds= [1]]
+[connection signal="pressed" from="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection/QuickSellButtons/Sell5Button" to="." method="_on_quick_sell_pressed" binds= [5]]
+[connection signal="pressed" from="MainContainer/LeftPanel/TradingActions/VBoxContainer/QuickSellSection/QuickSellButtons/SellAllButton" to="." method="_on_sell_all_pressed"]

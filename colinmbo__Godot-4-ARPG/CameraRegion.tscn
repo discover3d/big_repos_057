@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3 uid="uid://cajh8k1be43gp"]
+
+[ext_resource type="Script" path="res://CameraRegion.gd" id="1_fkloy"]
+
+[node name="CameraRegion" type="Area3D"]
+collision_layer = 16
+collision_mask = 2
+script = ExtResource( "1_fkloy" )
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_camera_region_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_camera_region_body_exited"]

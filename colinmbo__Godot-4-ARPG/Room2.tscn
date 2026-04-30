@@ -1,0 +1,299 @@
+[gd_scene load_steps=31 format=3 uid="uid://dawndldj3bda4"]
+
+[ext_resource type="Shader" path="res://Water3.gdshader" id="2_2xg80"]
+[ext_resource type="ArrayMesh" uid="uid://hoywcd5iupel" path="res://terrain2.tres" id="3_2yp3p"]
+[ext_resource type="Script" path="res://CameraGimbal.gd" id="3_bu7mn"]
+[ext_resource type="Shader" path="res://Outline.gdshader" id="4_enu4o"]
+[ext_resource type="Script" path="res://WaterArea.gd" id="5_6v86a"]
+[ext_resource type="Shader" path="res://Common.gdshader" id="5_b0o2p"]
+[ext_resource type="PackedScene" uid="uid://djdb5kt6sqogb" path="res://Player.tscn" id="6_lh2le"]
+[ext_resource type="PackedScene" uid="uid://b07c8s57kbd0d" path="res://Partner.tscn" id="7_gii7y"]
+
+[sub_resource type="Environment" id="Environment_2rk4f"]
+background_mode = 1
+background_color = Color(0.733333, 0.756863, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.52549, 0.52549, 0.52549, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dnwus"]
+noise_type = 2
+frequency = 0.173
+fractal_type = 0
+
+[sub_resource type="NoiseTexture" id="NoiseTexture_u3i72"]
+width = 1079
+height = 588
+generate_mipmaps = false
+seamless = true
+seamless_blend_skirt = 0.132
+noise = SubResource( "FastNoiseLite_dnwus" )
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_dwsjd"]
+
+[sub_resource type="NoiseTexture" id="NoiseTexture_yx74x"]
+generate_mipmaps = false
+seamless = true
+noise = SubResource( "FastNoiseLite_dwsjd" )
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_pxvab"]
+render_priority = 0
+shader = ExtResource( "2_2xg80" )
+shader_param/amplitude_x = 5.0
+shader_param/amplitude_y = 5.0
+shader_param/deep_water_albedo = Color(0.34902, 0.364706, 0.52549, 1)
+shader_param/depth_lower_bound = 0.0
+shader_param/depth_scalar = 0.209
+shader_param/depth_upper_bound = 1.0
+shader_param/foam_albedo = Color(1, 1, 1, 1)
+shader_param/foam_noise_tex = SubResource( "NoiseTexture_u3i72" )
+shader_param/foam_offset = 0.095
+shader_param/foam_rate = 0.05
+shader_param/foam_scalar = 3.189
+shader_param/noise_tex = SubResource( "NoiseTexture_yx74x" )
+shader_param/rate_y = 0.5
+shader_param/refraction_amp = 2.0
+shader_param/refraction_rate = 0.3
+shader_param/shallow_water_albedo = Color(0.945098, 0.956863, 1, 0.490196)
+shader_param/wave_amp = 0.12
+shader_param/wave_freq = 1.0
+shader_param/wave_rate = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_byh1v"]
+material = SubResource( "ShaderMaterial_pxvab" )
+size = Vector3(25, 10, 25)
+subdivide_width = 16
+subdivide_depth = 16
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cdvtt"]
+size = Vector3(25.0645, 10.1442, 25.5308)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pi83v"]
+noise_type = 2
+frequency = 0.055
+fractal_type = 0
+
+[sub_resource type="NoiseTexture" id="NoiseTexture_7wxow"]
+seamless = true
+noise = SubResource( "FastNoiseLite_pi83v" )
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_i3x42"]
+noise_type = 3
+frequency = 0.03
+fractal_type = 0
+
+[sub_resource type="NoiseTexture" id="NoiseTexture_hjsrc"]
+generate_mipmaps = false
+seamless = true
+noise = SubResource( "FastNoiseLite_i3x42" )
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b8mcl"]
+render_priority = 0
+shader = ExtResource( "2_2xg80" )
+shader_param/amplitude_x = 5.0
+shader_param/amplitude_y = 5.0
+shader_param/deep_water_albedo = Color(0.411765, 0.431373, 0.592157, 1)
+shader_param/depth_lower_bound = 0.0
+shader_param/depth_scalar = 0.396
+shader_param/depth_upper_bound = 1.0
+shader_param/foam_albedo = Color(1, 1, 1, 1)
+shader_param/foam_noise_tex = SubResource( "NoiseTexture_7wxow" )
+shader_param/foam_offset = 0.0
+shader_param/foam_rate = 0.2
+shader_param/foam_scalar = 8.0
+shader_param/noise_tex = SubResource( "NoiseTexture_hjsrc" )
+shader_param/rate_y = 0.5
+shader_param/refraction_amp = 2.248
+shader_param/refraction_rate = 0.5
+shader_param/shallow_water_albedo = Color(1, 1, 1, 0.196078)
+shader_param/wave_amp = 0.1
+shader_param/wave_freq = 12.0
+shader_param/wave_rate = 2.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_wkpsg"]
+material = SubResource( "ShaderMaterial_b8mcl" )
+size = Vector2(15, 15)
+subdivide_width = 8
+subdivide_depth = 8
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_vjw67"]
+noise_type = 2
+frequency = 0.162
+fractal_type = 0
+cellular_jitter = 0.13
+
+[sub_resource type="NoiseTexture" id="NoiseTexture_wk7gv"]
+height = 333
+invert = true
+generate_mipmaps = false
+seamless_blend_skirt = 0.132
+noise = SubResource( "FastNoiseLite_vjw67" )
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cghps"]
+render_priority = 0
+shader = ExtResource( "2_2xg80" )
+shader_param/amplitude_x = 5.0
+shader_param/amplitude_y = 5.0
+shader_param/deep_water_albedo = Color(0.34902, 0.364706, 0.52549, 1)
+shader_param/depth_lower_bound = 0.0
+shader_param/depth_scalar = 0.513
+shader_param/depth_upper_bound = 1.0
+shader_param/foam_albedo = Color(1, 1, 1, 1)
+shader_param/foam_noise_tex = SubResource( "NoiseTexture_wk7gv" )
+shader_param/foam_offset = 0.0
+shader_param/foam_rate = 0.06
+shader_param/foam_scalar = 3.0
+shader_param/noise_tex = SubResource( "NoiseTexture_yx74x" )
+shader_param/rate_y = 0.5
+shader_param/refraction_amp = 2.0
+shader_param/refraction_rate = 0.3
+shader_param/shallow_water_albedo = Color(0.960784, 0.94902, 1, 0.427451)
+shader_param/wave_amp = 0.12
+shader_param/wave_freq = 1.0
+shader_param/wave_rate = 1.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_4r2cb"]
+material = SubResource( "ShaderMaterial_cghps" )
+size = Vector3(15, 9.998, 15)
+subdivide_width = 16
+subdivide_depth = 16
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_63we6"]
+render_priority = 0
+shader = ExtResource( "4_enu4o" )
+shader_param/depth_addend = 0.0
+shader_param/depth_multiplier = 0.472
+shader_param/depth_pow = -3.5
+shader_param/is_inverted = true
+shader_param/line_width = 1.0
+shader_param/outline_color = Quaternion(0, 0, 0, 0.75)
+shader_param/transparency = 0.75
+
+[sub_resource type="QuadMesh" id="QuadMesh_r5bho"]
+material = SubResource( "ShaderMaterial_63we6" )
+size = Vector2(2, 2)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fhda3"]
+render_priority = 0
+shader = ExtResource( "5_b0o2p" )
+shader_param/albedo = null
+shader_param/alpha = null
+
+[sub_resource type="BoxMesh" id="BoxMesh_55qm2"]
+material = SubResource( "ShaderMaterial_fhda3" )
+size = Vector3(1, 5, 1)
+
+[node name="Room2" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource( "Environment_2rk4f" )
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.866023, -0.433016, 0.250001, 0, 0.499998, 0.866027, -0.500003, 0.749999, -0.43301, 0, 0, 0)
+directional_shadow_max_distance = 250.0
+
+[node name="Player" parent="." instance=ExtResource( "6_lh2le" )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.19413, 2.30662, -1.78126)
+partner_path = NodePath("../Partner")
+
+[node name="Partner" parent="." instance=ExtResource( "7_gii7y" )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75978, 2.1433, -0.014986)
+
+[node name="Water" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0355972, 0, -0.999366, 0, 1, 0, 0.999366, 0, 0.0355972, 0.246419, -3.69342, -2.90445)
+cast_shadow = 0
+mesh = SubResource( "BoxMesh_byh1v" )
+
+[node name="WaterArea" type="Area3D" parent="Water"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+collision_layer = 64
+collision_mask = 0
+gravity_space_override = 1
+script = ExtResource( "5_6v86a" )
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water/WaterArea"]
+shape = SubResource( "BoxShape3D_cdvtt" )
+
+[node name="Water2" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0355972, 0, -0.999366, 0, 1, 0, 0.999366, 0, 0.0355972, -0.339273, -9.56552, -0.383218)
+visible = false
+cast_shadow = 0
+mesh = SubResource( "PlaneMesh_wkpsg" )
+
+[node name="WaterArea" type="Area3D" parent="Water2"]
+transform = Transform3D(0.0355972, 0, 0.999366, 0, 1, 0, -0.999366, 0, 0.0355972, -0.187653, -7.40408, 0.147294)
+collision_layer = 64
+collision_mask = 0
+gravity_space_override = 1
+script = ExtResource( "5_6v86a" )
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water2/WaterArea"]
+shape = SubResource( "BoxShape3D_cdvtt" )
+
+[node name="Water3" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.0355972, 0, -0.999366, 0, 1, 0, 0.999366, 0, 0.0355972, -0.851534, -12.4345, -1.79944)
+visible = false
+cast_shadow = 0
+mesh = SubResource( "BoxMesh_4r2cb" )
+
+[node name="WaterArea" type="Area3D" parent="Water3"]
+transform = Transform3D(0.0355972, 0, 0.999366, 0, 1, 0, -0.999366, 0, 0.0355972, -0.187653, 8.34896, 0.147294)
+collision_layer = 64
+collision_mask = 0
+gravity_space_override = 1
+script = ExtResource( "5_6v86a" )
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Water3/WaterArea"]
+shape = SubResource( "BoxShape3D_cdvtt" )
+
+[node name="CameraGimbal" type="Node3D" parent="."]
+process_mode = 3
+transform = Transform3D(-0.870355, -0.285952, 0.40089, 0, 0.814116, 0.580703, -0.492423, 0.505418, -0.70857, 0, 2.30889, 0)
+script = ExtResource( "3_bu7mn" )
+
+[node name="Camera3D" type="Camera3D" parent="CameraGimbal"]
+transform = Transform3D(1, -1.2517e-06, 3.57628e-07, -2.98023e-08, 0.999999, -3.57628e-07, -2.98023e-08, 1.78814e-07, 1, 0, 0, 40)
+keep_aspect = 0
+fov = 38.2
+
+[node name="Outline" type="MeshInstance3D" parent="CameraGimbal/Camera3D"]
+transform = Transform3D(1, 8.9407e-08, -5.96046e-08, -2.98023e-08, 1, 0, -2.98023e-08, 2.98023e-08, 1, -0.0932302, 0.0049305, -794.35)
+cast_shadow = 0
+mesh = SubResource( "QuadMesh_r5bho" )
+skeleton = NodePath("../../..")
+
+[node name="Block1" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92818, 1.2711, -1.81614)
+visible = false
+cast_shadow = 0
+mesh = SubResource( "BoxMesh_55qm2" )
+
+[node name="Block2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.700698, -0.713458, 0, 0.713458, 0.700698, -3.10378, 2.39768, 1.68491)
+visible = false
+cast_shadow = 0
+mesh = SubResource( "BoxMesh_55qm2" )
+
+[node name="CSGMesh3D" type="CSGMesh3D" parent="."]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0.179399, -2.20638, -2.70972)
+use_collision = true
+collision_mask = 2
+mesh = ExtResource( "3_2yp3p" )
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.32808, 1.02645, 2.0072)
+use_collision = true
+collision_mask = 2
+size = Vector3(4.437, 3.121, 6.261)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.67716, 1.8889, -3.90822)
+use_collision = true
+collision_mask = 2
+size = Vector3(1.826, 3.595, 2.333)
+
+[connection signal="area_entered" from="Water/WaterArea" to="Water/WaterArea" method="_on_water_area_area_entered"]
+[connection signal="area_exited" from="Water/WaterArea" to="Water/WaterArea" method="_on_water_area_area_exited"]
+[connection signal="area_entered" from="Water2/WaterArea" to="Water2/WaterArea" method="_on_water_area_area_entered"]
+[connection signal="area_exited" from="Water2/WaterArea" to="Water2/WaterArea" method="_on_water_area_area_exited"]
+[connection signal="area_entered" from="Water3/WaterArea" to="Water3/WaterArea" method="_on_water_area_area_entered"]
+[connection signal="area_exited" from="Water3/WaterArea" to="Water3/WaterArea" method="_on_water_area_area_exited"]

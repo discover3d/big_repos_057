@@ -1,0 +1,9 @@
+[gd_resource type="Resource" load_steps=2 format=3 uid="uid://bimk0c7iab8ud"]
+
+[ext_resource type="Script" path="res://Item.gd" id="1_0hiu0"]
+
+[resource]
+script = ExtResource( "1_0hiu0" )
+item_id = 1
+item_level = 6
+item_rarity = 1

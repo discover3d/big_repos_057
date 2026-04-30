@@ -1,0 +1,154 @@
+[gd_scene load_steps=4 format=3 uid="uid://bmqcihc2n28yt"]
+
+[ext_resource type="Script" path="res://Scripts/MenuScripts/ScoreUI.gd" id="2_uv34p"]
+[ext_resource type="Texture2D" uid="uid://clreg520jah1j" path="res://Assets/platformPack_item008.png" id="3_thsr7"]
+[ext_resource type="FontFile" uid="uid://qgc4vi5osk7v" path="res://Assets/Fonts/Star Choco.ttf" id="4_l76pb"]
+
+[node name="ScoreScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="MainMenu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -576.0
+offset_top = -317.0
+offset_right = 573.0
+offset_bottom = 295.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1
+
+[node name="Label" type="Label" parent="MainMenu"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 50
+text = "Run With Wally"
+horizontal_alignment = 1
+
+[node name="ScoreUI" type="Control" parent="MainMenu/Label"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_uv34p")
+
+[node name="Score" type="Control" parent="MainMenu/Label/ScoreUI"]
+unique_name_in_owner = true
+anchors_preset = 0
+offset_left = -36.0
+offset_top = 30.0
+offset_right = 148.0
+offset_bottom = 147.0
+
+[node name="HighScoreTexture" type="TextureRect" parent="MainMenu/Label/ScoreUI/Score"]
+layout_mode = 0
+offset_left = 213.0
+offset_top = 22.0
+offset_right = 312.0
+offset_bottom = 122.0
+texture = ExtResource("3_thsr7")
+stretch_mode = 4
+
+[node name="HighScoreLabel" type="Label" parent="MainMenu/Label/ScoreUI/Score"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 49.0
+offset_right = 89.0
+offset_bottom = 91.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_l76pb")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="Time" type="Control" parent="MainMenu/Label/ScoreUI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = -0.191
+anchor_right = -0.191
+offset_left = 32.715
+offset_top = 107.0
+offset_right = 219.715
+offset_bottom = 215.0
+
+[node name="TimeLabel" type="Label" parent="MainMenu/Label/ScoreUI/Time"]
+layout_mode = 0
+offset_left = 43.0
+offset_top = 76.0
+offset_right = 88.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_l76pb")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="Death" type="Control" parent="MainMenu/Label/ScoreUI"]
+unique_name_in_owner = true
+layout_mode = 1
+anchor_left = -0.112329
+anchor_top = 2.23188
+anchor_right = 0.347945
+anchor_bottom = 2.82609
+
+[node name="DeathLabel" type="Label" parent="MainMenu/Label/ScoreUI/Death"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = -23.0
+offset_right = 94.0
+offset_bottom = 19.0
+theme_override_colors/font_color = Color(0.910156, 0.730469, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 10
+theme_override_fonts/font = ExtResource("4_l76pb")
+theme_override_font_sizes/font_size = 32
+text = "x 3"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -172.5
+offset_top = -129.0
+offset_right = 172.5
+offset_bottom = -98.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ReturnButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Return to Main Menu
+"
+
+[node name="Button" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 4
+text = "Save to Leaderboard"
+
+[connection signal="draw" from="MainMenu/Label/ScoreUI/Score/HighScoreLabel" to="." method="_on_score_label_draw"]
+[connection signal="draw" from="MainMenu/Label/ScoreUI/Time/TimeLabel" to="." method="_on_score_label_draw"]
+[connection signal="draw" from="MainMenu/Label/ScoreUI/Death/DeathLabel" to="." method="_on_score_label_draw"]
+[connection signal="pressed" from="HBoxContainer/ReturnButton" to="." method="_on_return_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/ReturnButton" to="MainMenu/Label/ScoreUI" method="_on_return_button_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button" to="MainMenu/Label/ScoreUI" method="_on_button_pressed"]

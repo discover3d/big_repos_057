@@ -1,0 +1,395 @@
+[gd_scene load_steps=4 format=3 uid="uid://be45y2ox21r8w"]
+
+[ext_resource type="Script" uid="uid://ba3pyqlclvwpe" path="res://scripts/ui/SpaceEmpireUI.gd" id="1_space"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_space1"]
+bg_color = Color(0.05, 0.08, 0.15, 0.95)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.4, 0.2, 0.8, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_space2"]
+bg_color = Color(0.3, 0.1, 0.6, 0.8)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="SpaceEmpireUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_space")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.03, 0.08, 1)
+
+[node name="MainContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.3
+theme_override_constants/separation = 15
+
+[node name="HeaderPanel" type="Panel" parent="MainContainer/LeftPanel"]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="MainContainer/LeftPanel/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = -15.0
+offset_right = 80.0
+offset_bottom = 15.0
+grow_vertical = 2
+text = "Back"
+
+[node name="TitleLabel" type="Label" parent="MainContainer/LeftPanel/HeaderPanel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -15.0
+offset_right = 75.0
+offset_bottom = 15.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Space Empire"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EmpireOverview" type="Panel" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.4
+theme_override_styles/panel = SubResource("StyleBoxFlat_space1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/EmpireOverview"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "🌌 Space Empire"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer"]
+layout_mode = 2
+
+[node name="CurrentLocationLabel" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 18
+text = "🌍 Current: Earth"
+
+[node name="TotalPopulationLabel" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.8, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "👥 Total Population: 1,000"
+
+[node name="ColoniesLabel" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.6, 0.9, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+text = "🏘️ Colonies: 1"
+
+[node name="FleetSizeLabel" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8, 0.6, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "🚀 Fleet Size: 3"
+
+[node name="ResourcesSection" type="VBoxContainer" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer"]
+layout_mode = 2
+
+[node name="ResourcesTitle" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer/ResourcesSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 16
+text = "📦 Empire Resources"
+
+[node name="MaterialsLabel" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer/ResourcesSection"]
+layout_mode = 2
+text = "🔨 Materials: 0"
+
+[node name="EnergyLabel" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer/ResourcesSection"]
+layout_mode = 2
+text = "⚡ Energy: 100"
+
+[node name="InfluenceLabel" type="Label" parent="MainContainer/LeftPanel/EmpireOverview/VBoxContainer/ResourcesSection"]
+layout_mode = 2
+text = "👑 Influence: 0"
+
+[node name="SpaceOperations" type="Panel" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.6
+theme_override_styles/panel = SubResource("StyleBoxFlat_space1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LeftPanel/SpaceOperations"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "🚀 Space Operations"
+
+[node name="TravelSection" type="VBoxContainer" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer"]
+layout_mode = 2
+
+[node name="TravelLabel" type="Label" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/TravelSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "🌌 Interplanetary Travel"
+
+[node name="DestinationOption" type="OptionButton" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/TravelSection"]
+layout_mode = 2
+
+[node name="TravelCostLabel" type="Label" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/TravelSection"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.8, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+text = "💰 Travel Cost: $500 + 30 Energy"
+
+[node name="TravelButton" type="Button" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/TravelSection"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_space2")
+text = "🚀 Travel to Destination"
+
+[node name="HSeparator2" type="HSeparator" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer"]
+layout_mode = 2
+
+[node name="QuickActionsLabel" type="Label" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "⚡ Quick Actions"
+
+[node name="EstablishColonyButton" type="Button" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer"]
+layout_mode = 2
+text = "🏘️ Establish Colony"
+
+[node name="UpgradeInfraButton" type="Button" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer"]
+layout_mode = 2
+text = "🏗️ Upgrade Infrastructure"
+
+[node name="DeployMiningButton" type="Button" parent="MainContainer/LeftPanel/SpaceOperations/VBoxContainer"]
+layout_mode = 2
+text = "⛏️ Deploy Mining Operation"
+
+[node name="CenterPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.5
+theme_override_constants/separation = 15
+
+[node name="GalaxyMap" type="Panel" parent="MainContainer/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.3
+theme_override_styles/panel = SubResource("StyleBoxFlat_space1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/GalaxyMap"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/CenterPanel/GalaxyMap/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "🗺️ Galaxy Map"
+horizontal_alignment = 1
+
+[node name="MapContainer" type="Control" parent="MainContainer/CenterPanel/GalaxyMap/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlanetsList" type="Panel" parent="MainContainer/CenterPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.7
+theme_override_styles/panel = SubResource("StyleBoxFlat_space1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/PlanetsList"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/CenterPanel/PlanetsList/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 20
+text = "🌍 Planetary Systems"
+
+[node name="PlanetsScrollContainer" type="ScrollContainer" parent="MainContainer/CenterPanel/PlanetsList/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="PlanetsContainer" type="VBoxContainer" parent="MainContainer/CenterPanel/PlanetsList/VBoxContainer/PlanetsScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RightPanel" type="VBoxContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 0.2
+theme_override_constants/separation = 15
+
+[node name="CurrentPlanetDetails" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_space1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/RightPanel/CurrentPlanetDetails"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/RightPanel/CurrentPlanetDetails/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "🌍 Planet Details"
+
+[node name="PlanetNameLabel" type="Label" parent="MainContainer/RightPanel/CurrentPlanetDetails/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 16
+text = "Earth"
+
+[node name="StatusLabel" type="Label" parent="MainContainer/RightPanel/CurrentPlanetDetails/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5, 0.9, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "✅ Colonized"
+
+[node name="PopulationLabel" type="Label" parent="MainContainer/RightPanel/CurrentPlanetDetails/VBoxContainer"]
+layout_mode = 2
+text = "👥 Population: 1,000"
+
+[node name="InfrastructureLabel" type="Label" parent="MainContainer/RightPanel/CurrentPlanetDetails/VBoxContainer"]
+layout_mode = 2
+text = "🏗️ Infrastructure: Level 3"
+
+[node name="ProductionLabel" type="Label" parent="MainContainer/RightPanel/CurrentPlanetDetails/VBoxContainer"]
+layout_mode = 2
+text = "🏭 Production: 15/hour"
+
+[node name="TerraformingLabel" type="Label" parent="MainContainer/RightPanel/CurrentPlanetDetails/VBoxContainer"]
+layout_mode = 2
+text = "🌱 Terraforming: 65%"
+
+[node name="SpaceEvents" type="Panel" parent="MainContainer/RightPanel"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 0.5
+theme_override_styles/panel = SubResource("StyleBoxFlat_space1")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/RightPanel/SpaceEvents"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = 15.0
+offset_right = -15.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Title" type="Label" parent="MainContainer/RightPanel/SpaceEvents/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 1, 1)
+theme_override_font_sizes/font_size = 18
+text = "📡 Space Events"
+
+[node name="EventsScrollContainer" type="ScrollContainer" parent="MainContainer/RightPanel/SpaceEvents/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EventsContainer" type="VBoxContainer" parent="MainContainer/RightPanel/SpaceEvents/VBoxContainer/EventsScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[connection signal="item_selected" from="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/TravelSection/DestinationOption" to="." method="_on_destination_selected"]
+[connection signal="pressed" from="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/TravelSection/TravelButton" to="." method="_on_travel_button_pressed"]
+[connection signal="pressed" from="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/EstablishColonyButton" to="." method="_on_establish_colony_button_pressed"]
+[connection signal="pressed" from="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/UpgradeInfraButton" to="." method="_on_upgrade_infra_button_pressed"]
+[connection signal="pressed" from="MainContainer/LeftPanel/SpaceOperations/VBoxContainer/DeployMiningButton" to="." method="_on_deploy_mining_button_pressed"]

@@ -1,0 +1,50 @@
+[gd_scene load_steps=9 format=3 uid="uid://b07c8s57kbd0d"]
+
+[ext_resource type="Script" path="res://Partner.gd" id="1_58007"]
+[ext_resource type="Texture2D" uid="uid://bqgxddikojjjc" path="res://icon.png" id="2_7ef4p"]
+[ext_resource type="Shader" path="res://CommonSprite.gdshader" id="2_i1n6m"]
+[ext_resource type="PackedScene" uid="uid://c7743ip48fu4v" path="res://Shadow.tscn" id="3_hy6ll"]
+[ext_resource type="PackedScene" uid="uid://cdlqtg6eeumwu" path="res://Hitbox.tscn" id="5_n3anb"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_hmajb"]
+height = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_anpi0"]
+render_priority = 0
+shader = ExtResource( "2_i1n6m" )
+shader_param/albedo = Color(0, 1, 0.431373, 1)
+shader_param/texture_albedo = ExtResource( "2_7ef4p" )
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8rmlq"]
+
+[node name="Partner" type="CharacterBody3D"]
+collision_layer = 2
+script = ExtResource( "1_58007" )
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource( "CapsuleShape3D_hmajb" )
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+target_desired_distance = 0.9
+radius = 0.5
+neighbor_dist = 20.0
+path_max_distance = 2.0
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+layers = 2
+material_override = SubResource( "ShaderMaterial_anpi0" )
+cast_shadow = 0
+pixel_size = 0.02
+texture = ExtResource( "2_7ef4p" )
+
+[node name="Shadow" parent="." instance=ExtResource( "3_hy6ll" )]
+
+[node name="Hitbox" parent="." instance=ExtResource( "5_n3anb" )]
+monitorable = false
+damage = 10
+knockback = Vector2(10, 15)
+
+[node name="CollisionShape3D" parent="Hitbox" index="0"]
+shape = SubResource( "BoxShape3D_8rmlq" )
+
+[editable path="Hitbox"]

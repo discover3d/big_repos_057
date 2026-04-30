@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://bhdofan4oj7po"]
+
+[ext_resource type="Script" path="res://scripts/map_box.gd" id="1_3b3uh"]
+[ext_resource type="Texture2D" uid="uid://c01240lcl7d5j" path="res://icon.svg" id="2_ejm0j"]
+
+[node name="MapBox" type="Node2D"]
+script = ExtResource("1_3b3uh")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="ZoomTileGrids" type="Node2D" parent="."]
+
+[node name="Icon" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(500, 500)
+texture = ExtResource("2_ejm0j")
+
+[node name="Icon2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(468, 468)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_ejm0j")

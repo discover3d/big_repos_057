@@ -1,0 +1,69 @@
+[gd_scene load_steps=12 format=3 uid="uid://btbcndlimxhtt"]
+
+[ext_resource type="Script" path="res://Enemy.gd" id="1_ml40n"]
+[ext_resource type="Texture2D" uid="uid://bqgxddikojjjc" path="res://icon.png" id="2_1hccy"]
+[ext_resource type="Shader" path="res://CommonSprite.gdshader" id="2_25lu5"]
+[ext_resource type="Script" path="res://StateMachine.gd" id="2_likfm"]
+[ext_resource type="PackedScene" uid="uid://c7743ip48fu4v" path="res://Shadow.tscn" id="3_hy81g"]
+[ext_resource type="Script" path="res://TestEnemyStateNormal.gd" id="3_pd32t"]
+[ext_resource type="PackedScene" uid="uid://dt58a5brocsb6" path="res://Hurtbox.tscn" id="4_y6h2c"]
+[ext_resource type="PackedScene" uid="uid://bapc4f0sdcjgh" path="res://DamageLabel.tscn" id="5_t7r4x"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_3xrk6"]
+height = 1.5
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6vxdl"]
+render_priority = 0
+shader = ExtResource( "2_25lu5" )
+shader_param/albedo = Color(1, 1, 1, 1)
+shader_param/texture_albedo = ExtResource( "2_1hccy" )
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3sjvk"]
+
+[node name="TestEnemy" type="CharacterBody3D" groups=["enemies"]]
+collision_layer = 2
+script = ExtResource( "1_ml40n" )
+move_speed = 5.0
+health = 200.0
+weight = 1.0
+
+[node name="StateMachine" type="Node" parent="."]
+script = ExtResource( "2_likfm" )
+initial_state = NodePath("Normal")
+
+[node name="Normal" type="Node" parent="StateMachine"]
+script = ExtResource( "3_pd32t" )
+
+[node name="Alert" type="Node" parent="StateMachine"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource( "CapsuleShape3D_3xrk6" )
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+target_desired_distance = 0.9
+radius = 0.5
+neighbor_dist = 20.0
+time_horizon = 1.0
+path_max_distance = 2.0
+avoidance_enabled = true
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+layers = 2
+material_override = SubResource( "ShaderMaterial_6vxdl" )
+cast_shadow = 0
+pixel_size = 0.02
+texture = ExtResource( "2_1hccy" )
+
+[node name="Shadow" parent="." instance=ExtResource( "3_hy81g" )]
+
+[node name="Hurtbox" parent="." instance=ExtResource( "4_y6h2c" )]
+
+[node name="CollisionShape3D" parent="Hurtbox" index="0"]
+shape = SubResource( "BoxShape3D_3sjvk" )
+
+[node name="DamageLabel" parent="." instance=ExtResource( "5_t7r4x" )]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[connection signal="area_entered" from="Hurtbox" to="." method="_on_hurtbox_area_entered"]
+
+[editable path="Hurtbox"]
